@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>僕の自己紹介サイト</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #1e1e2e, #2b3a55);
+      color: #ffffff;
+      font-family: "Meiryo", sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 2px solid #89b4fa;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      color: #a6e3a1;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: #f9e2af;
+      font-size: 20px;
+      border-bottom: 2px solid #f9e2af;
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-top: 28px;
+    }
+    p {
+      line-height: 1.8;
+      font-size: 16px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+    .scratch-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #ffab19;
+      color: #11111b;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.1s;
+    }
+    .scratch-btn:hover {
+      background-color: #ff9900;
+      transform: translateY(-2px);
+    }
+    .project-btn {
+      background-color: #f38ba8;
+    }
+    .project-btn:hover {
+      background-color: #eb6f92;
+    }
+    .browser-btn {
+      background-color: #89b4fa;
+    }
+    .browser-btn:hover {
+      background-color: #74c7ec;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background-color: rgba(137, 180, 250, 0.2);
+      margin: 8px auto;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 440px;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #00b894;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00997a;
+    }
+    #omikuji-result {
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fab387;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>ようこそ！僕の自己紹介サイトへ</h1>
+    <p>こんにちは！プログラミングや電子工作、ものづくりが大好きなクリエイターです。</p>
+
+    <div class="btn-group">
+      <a class="scratch-btn" href="https://scratch.mit.edu/users/1324yio3/" target="_blank">
+        🐱 Scratch のプロフィール（1324yio3）
+      </a>
+      <a class="scratch-btn project-btn" href="https://scratch.mit.edu/projects/1448105263/" target="_blank">
+        🎮 おすすめのScratch作品を遊ぶ！
+      </a>
+      <a class="scratch-btn browser-btn" href="パソコン6.zip" download>
+        🌐 自作「Hyper Browser」をダウンロード (.zip)
+      </a>
+    </div>
+    <div style="margin-top: 14px; padding: 12px; background-color: rgba(0, 0, 0, 0.25); border-radius: 8px; font-size: 13px; color: #cdd6f4; text-align: left; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.7;">
+      <strong>📌 ダウンロードしたブラウザの開き方：</strong><br>
+      ① ダウンロードした <code>パソコン6.zip</code> を右クリック →「すべて展開」を押す<br>
+      ② 中の <code>パソコン6.exe</code> を右クリック →「プロパティ」を開く<br>
+      ③ 一番下の「許可する」にチェックを入れて「OK」を押す<br>
+      ※もし「許可する」ボタンがない場合は、そのまま <code>パソコン6.exe</code> をダブルクリックして起動してください。<br>
+      ※もしウイルスバスター クラウドが出てきた場合は、左下の「ファイルを開く」を押してください！
+    </div>
+
+
+    <h2>💻 触っているプログラミング言語・ツール</h2>
+    <ul>
+      <li>🐍 Python（関数電卓・ブロック変換ツール・Webサーバー）</li>
+      <li>🐹 Go言語（おみくじアプリ・育成型AI）</li>
+      <li>📟 micro:bit ＆ 電子工作（bitPak）</li>
+      <li>🌐 HTML / JavaScript（ブラウザOS開発）</li>
+    </ul>
+
+    <h2>🎲 今日の運勢チェック</h2>
+    <button onclick="drawOmikuji()">おみくじを引く！</button>
+    <div id="omikuji-result"></div>
+  </div>
+
+  <script>
+    function drawOmikuji() {
+      const list = ["大吉！最高の1日！", "中吉：いいことあるかも！", "小吉：まあまあだね！", "吉：小さな幸せが見つかるよ！", "凶：忘れ物に注意！"];
+      const res = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("omikuji-result").innerText = "結果：【 " + res + " 】";
+    }
+  </script>
+
+</body>
+</html>
